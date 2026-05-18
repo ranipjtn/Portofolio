@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rani Naomi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1814;
+    --ink-soft: #5a5752;
+    --ink-faint: #9a9894;
+    --warm: #f5f0e8;
+    --warm-mid: #ede6d6;
+    --warm-dark: #d4c9b0;
+    --accent: #c8552a;
+    --accent-soft: #f0ddd6;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--warm-dark);
+  }
+  nav .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  nav ul {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  nav a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-soft);
+    text-decoration: none; transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 3rem 4rem;
+    gap: 4rem;
+  }
+  .hero-text { max-width: 540px; }
+  .hero-eyebrow {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.75;
+    color: var(--ink-soft); max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--ink); color: var(--warm);
+    padding: 0.9rem 2rem; border-radius: 2px;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+    text-decoration: none; text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover { background: var(--accent); transform: translateY(-1px); }
+  .hero-cta .arrow { font-size: 1.1rem; }
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .hero-bg-circle {
+    width: 420px; height: 420px;
+    background: var(--accent-soft);
+    border-radius: 50%;
+    position: absolute;
+  }
+  .hero-card {
+    position: relative; z-index: 2;
+    background: var(--warm-dark);
+    border-radius: 4px;
+    width: 320px; height: 400px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    overflow: hidden;
+    box-shadow: 12px 20px 48px rgba(26,24,20,0.12);
+  }
+  .hero-card-fill {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #e8ddd0 0%, #c9b89a 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 6rem; color: rgba(255,255,255,0.5);
+    position: absolute; top: 0; left: 0;
+  }
+  .hero-card-tag {
+    position: relative; z-index: 1;
+    background: var(--ink); color: var(--warm);
+    width: 100%; padding: 1rem 1.5rem;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.05em;
+  }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: var(--ink);
+  }
+  .stat-label {
+    font-size: 0.75rem; color: var(--ink-faint); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-top: 0.15rem;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    line-height: 1.1; margin-bottom: 3rem;
+    color: var(--ink);
+  }
+  .divider {
+    border: none; border-top: 1px solid var(--warm-dark);
+  }
+
+  /* EXPERIENCE */
+  .experience-grid { display: grid; grid-template-columns: 280px 1fr; gap: 5rem; }
+  .exp-sidebar {}
+  .exp-sidebar p { font-size: 0.95rem; line-height: 1.8; color: var(--ink-soft); }
+  .exp-list { display: flex; flex-direction: column; gap: 2.5rem; }
+  .exp-item {
+    padding: 2rem;
+    background: #fff;
+    border-radius: 2px;
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .exp-item:hover { border-color: var(--accent); }
+  .exp-org {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  .exp-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; margin-bottom: 0.4rem; color: var(--ink);
+  }
+  .exp-period {
+    font-size: 0.8rem; color: var(--ink-faint); margin-bottom: 1rem;
+  }
+  .exp-desc { font-size: 0.92rem; line-height: 1.75; color: var(--ink-soft); }
+
+  /* SKILLS */
+  .skills-bg { background: var(--ink); color: var(--warm); }
+  .skills-bg .section-label { color: #d4a882; }
+  .skills-bg .section-title { color: var(--warm); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .skill-block {
+    padding: 2rem;
+    border: 1px solid rgba(245,240,232,0.12);
+    border-radius: 2px;
+  }
+  .skill-block h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; margin-bottom: 1rem; color: var(--warm);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em;
+    padding: 0.35rem 0.75rem;
+    background: rgba(245,240,232,0.08);
+    border: 1px solid rgba(245,240,232,0.15);
+    border-radius: 2px; color: #c9c4bc;
+  }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .proj-card {
+    padding: 2rem;
+    background: #fff;
+    border-radius: 2px;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .proj-card:hover { transform: translateY(-3px); }
+  .proj-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
+  }
+  .proj-type {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem;
+  }
+  .proj-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem; line-height: 1.3; margin-bottom: 0.75rem; color: var(--ink);
+  }
+  .proj-desc { font-size: 0.88rem; line-height: 1.75; color: var(--ink-soft); }
+  .proj-highlight {
+    margin-top: 1rem; padding: 0.75rem 1rem;
+    background: var(--accent-soft);
+    border-radius: 2px;
+    font-size: 0.8rem; color: var(--accent); font-weight: 500;
+  }
+
+  /* CONTACT */
+  .contact-inner {
+    max-width: 680px; margin: 0 auto; text-align: center;
+  }
+  .contact-inner .section-title { font-size: clamp(2.2rem, 4vw, 3.5rem); }
+  .contact-inner p {
+    font-size: 1rem; line-height: 1.8; color: var(--ink-soft); margin-bottom: 3rem;
+  }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.05em;
+    color: var(--ink); text-decoration: none; text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { background: var(--ink); color: var(--warm); }
+  .contact-link.primary {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .contact-link.primary:hover { background: #a8431f; border-color: #a8431f; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--warm-dark);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: var(--ink-faint);
+  }
+
+  /* ANIMATE */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-visual { display: none; }
+    .experience-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Rani Naomi</div>
+  <ul>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Nanotechnology Engineer · Fresh Graduate</p>
+    <h1 class="hero-name">
+      I turn atoms<br>into <em>answers.</em>
+    </h1>
+    <p class="hero-desc">
+      Bachelor of Nanotechnology Engineering from Universitas Airlangga. I combine computational modeling, materials science, and a genuine curiosity for how things work at the smallest scale — from DFT simulations on Linux to real hands-on lab work.
+    </p>
+    <a href="#contact" class="hero-cta">Let's work together <span class="arrow">→</span></a>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2×</div>
+        <div class="stat-label">Research stints at BRIN</div>
+      </div>
+      <div>
+        <div class="stat-num">88</div>
+        <div class="stat-label">Students guided as lab asst.</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Years of deep study</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-bg-circle"></div>
+    <div class="hero-card">
+      <div class="hero-card-fill">R</div>
+      <div class="hero-card-tag">
+        Rani Naomi Agustina Panjaitan, S.T.<br>
+        <span style="opacity:0.55; font-weight:400;">Computational &amp; Material Research</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label fade-up">Work Experience</div>
+  <div class="experience-grid">
+    <div class="exp-sidebar fade-up">
+      <h2 class="section-title" style="margin-bottom:1.5rem;">Where I've grown.</h2>
+      <p>Every role taught me something real — not just techniques, but how to think through complex problems, collaborate, and communicate results that matter.</p>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-item fade-up">
+        <div class="exp-org">Pusat Riset Fisika Kuantum, BRIN</div>
+        <div class="exp-role">Researcher — Undergraduate Thesis</div>
+        <div class="exp-period">December 2023 – June 2024</div>
+        <div class="exp-desc">
+          Completed my thesis on CsGaX₃ (F, Cl, Br, I) metal halide perovskites using Density Functional Theory with Quantum Espresso on Linux — finished in just 6 months. I set up and ran DFT simulations from scratch: installed the software, created input files, ran band structure and density-of-states calculations, and presented findings to my supervisors and examiners to strong positive feedback.
+        </div>
+      </div>
+
+      <div class="exp-item fade-up">
+        <div class="exp-org">Pusat Riset Fisika Kuantum, BRIN</div>
+        <div class="exp-role">Researcher — Internship</div>
+        <div class="exp-period">November 2022 – May 2023</div>
+        <div class="exp-desc">
+          Studied the structural and electronic properties of Si, KZrF₃, and KTiF₃ using DFT simulations. Built the simulation pipeline from the ground up on a Linux environment, analyzed band structures and density of states, then presented the findings at an internal seminar — receiving encouraging feedback from senior researchers.
+        </div>
+      </div>
+
+      <div class="exp-item fade-up">
+        <div class="exp-org">Rekayasa Nanoteknologi, Universitas Airlangga</div>
+        <div class="exp-role">Laboratory Assistant</div>
+        <div class="exp-period">February 2024 – June 2024</div>
+        <div class="exp-desc">
+          Guided 88 students through hydrothermal synthesis of silica nanoparticles and helped them understand characterization techniques including SEM, FTIR, PSA, and XRD. Teaching at this scale sharpened not just my technical knowledge but also my ability to explain complex concepts simply and keep everyone engaged through the process.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills" class="skills-bg">
+  <div class="section-label fade-up">Skills &amp; Expertise</div>
+  <h2 class="section-title fade-up">What I bring to the table.</h2>
+  <div class="skills-grid">
+    <div class="skill-block fade-up">
+      <h3>Computational</h3>
+      <div class="skill-tags">
+        <span class="tag">Quantum Espresso</span>
+        <span class="tag">DFT Simulations</span>
+        <span class="tag">Linux / Ubuntu</span>
+        <span class="tag">XCrySDen</span>
+        <span class="tag">VESTA</span>
+        <span class="tag">GaussView</span>
+        <span class="tag">HyperChem</span>
+        <span class="tag">UCSF Chimera</span>
+      </div>
+    </div>
+    <div class="skill-block fade-up">
+      <h3>Lab &amp; Characterization</h3>
+      <div class="skill-tags">
+        <span class="tag">Hydrothermal Synthesis</span>
+        <span class="tag">SEM</span>
+        <span class="tag">FTIR</span>
+        <span class="tag">XRD</span>
+        <span class="tag">PSA</span>
+        <span class="tag">UV-Vis Spectroscopy</span>
+        <span class="tag">Centrifuge &amp; Spectrometer</span>
+      </div>
+    </div>
+    <div class="skill-block fade-up">
+      <h3>Data &amp; Productivity</h3>
+      <div class="skill-tags">
+        <span class="tag">Origin Pro</span>
+        <span class="tag">Statistical Analysis</span>
+        <span class="tag">Microsoft Office</span>
+        <span class="tag">Google Workspace</span>
+        <span class="tag">Mendeley</span>
+        <span class="tag">Overleaf / LaTeX</span>
+        <span class="tag">Canva</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label fade-up">Projects &amp; Activities</div>
+  <h2 class="section-title fade-up">Beyond the lab bench.</h2>
+  <div class="projects-grid">
+
+    <div class="proj-card fade-up">
+      <div class="proj-type">Funded Research · PKM-RE</div>
+      <h3 class="proj-title">Bioactive Silver Nanoparticles from Sonchus arvensis as Anti-TBC Agents</h3>
+      <p class="proj-desc">
+        One of 77 funded proposals selected from over 2,000 submitted at Universitas Airlangga. Managed a Rp7.4M project segment covering extraction, UV-Vis, SEM, PSA, and antibacterial disc-diffusion assays. Reviewed 50+ papers to build the theoretical foundation.
+      </p>
+      <div class="proj-highlight">Funded by Ditjen Diktiristek — Kemendikbudristek · 2024</div>
+    </div>
+
+    <div class="proj-card fade-up">
+      <div class="proj-type">Undergraduate Thesis</div>
+      <h3 class="proj-title">Ab Initio Study of Metal Halide Perovskite CsGaX₃ (F, Cl, Br, I)</h3>
+      <p class="proj-desc">
+        Investigated structural and optoelectronic properties of a promising perovskite family using DFT. Delivered in just 6 months — from installation and simulation design through analysis, presentation, and defense.
+      </p>
+      <div class="proj-highlight">Positive evaluation from advisor and examiners · 2024</div>
+    </div>
+
+    <div class="proj-card fade-up">
+      <div class="proj-type">Leadership · Student Organization</div>
+      <h3 class="proj-title">Head of BPHM Rekayasa Nanoteknologi</h3>
+      <p class="proj-desc">
+        Led a 35-person executive board overseeing 100+ student members. Organized 8+ major events reaching 250 participants, managed a Rp7M budget transparently, and resolved 10+ interpersonal conflicts to keep the team functioning at its best.
+      </p>
+      <div class="proj-highlight">90% participation rate across all events</div>
+    </div>
+
+    <div class="proj-card fade-up">
+      <div class="proj-type">Community &amp; KKN</div>
+      <h3 class="proj-title">Community Service Secretary · Jember</h3>
+      <p class="proj-desc">
+        Served as secretary for 5 KKN community service projects, managing documentation and coordination for local education and health initiatives. Also authored an illustrated children's storybook about nanotechnology to promote science literacy.
+      </p>
+      <div class="proj-highlight">Authored "Apa Sih Nanoteknologi Itu?" children's storybook</div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label fade-up">Get in Touch</div>
+    <h2 class="section-title fade-up">
+      Let's build something<br><em style="font-family:'DM Serif Display',serif; font-style:italic;">worth researching.</em>
+    </h2>
+    <p class="fade-up">
+      I'm open to research roles, graduate study opportunities, and industry positions in computational materials, data, or nanotechnology. If something here resonates — reach out. I'd love to talk.
+    </p>
+    <div class="contact-links fade-up">
+      <a href="mailto:raninapjtn@gmail.com" class="contact-link primary">Email me</a>
+      <a href="https://linkedin.com/in/raninapjtn" class="contact-link" target="_blank">LinkedIn</a>
+      <a href="https://instagram.com/ranipjtn" class="contact-link" target="_blank">Instagram</a>
+      <a href="tel:+6282362079881" class="contact-link">(+62) 823-6207-9881</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2024 Rani Naomi Agustina Panjaitan</span>
+  <span>Nanotechnology Engineering · Universitas Airlangga</span>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
